@@ -1,0 +1,101 @@
+name: Preparar gestion WiFi Salud
+on:
+  push:
+    paths:
+      - '.github/workflows/configurar-gestion.yml'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  configurar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crear 10 etiquetas y 3 hitos enlazados a las incidencias
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+          import urllib.error
+
+          repo = "carlossanz-code/Gestion-del-projecto-WIFI-Salud"
+          assert os.environ["REPO"] == repo, "Repositorio equivocado"
+          api = "https://api.github.com/repos/" + repo
+          token = os.environ["GH_TOKEN"]
+
+          def req(method, path, body=None):
+              data = json.dumps(body).encode("utf-8") if body is not None else None
+              headers = {"Accept":"application/vnd.github+json",
+                         "Authorization":"Bearer " + token,
+                         "X-GitHub-Api-Version":"2022-11-28",
+                         "User-Agent":"wifi-salud-academico"}
+              if data is not None:
+                  headers["Content-Type"] = "application/json"
+              r = urllib.request.Request(api+"/"+path, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(r, timeout=30) as resp:
+                      raw = resp.read()
+                  return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as ex:
+                  raise RuntimeError(str(ex.code) + " " + method + " " + path + " " + ex.read().decode()[:300])
+
+          labels = {
+              "planificacion": ("0e8a16", "Objetivos y planificacion"),
+              "requisitos": ("006b75", "Necesidades de la red"),
+              "cobertura": ("1d76db", "Zonas con cobertura WiFi"),
+              "presupuesto": ("fbca04", "Materiales y costes"),
+              "diseno": ("7057ff", "Esquema de la red"),
+              "seguridad": ("b60205", "Seguridad de la red"),
+              "configuracion": ("d93f0b", "Configuracion de equipos"),
+              "pruebas": ("c2e0c6", "Pruebas de conexion"),
+              "documentacion": ("bfd4f2", "Documentos del proyecto"),
+              "entrega": ("5319e7", "Revision para entregar")
+          }
+          existing = {x["name"] for x in req("GET","labels?per_page=100")}
+          for name, (color, description) in labels.items():
+              if name not in existing:
+                  req("POST","labels",{"name":name,"color":color,"description":description})
+              print("Etiqueta:",name)
+
+          milestones = [
+              ("1. Planificacion y presupuesto", "Objetivos, requisitos, zonas y presupuesto", "2026-12-11T23:59:59Z"),
+              ("2. Diseno y configuracion", "Diseno, seguridad y configuracion", "2026-12-18T23:59:59Z"),
+              ("3. Pruebas y entrega", "Pruebas, documentacion y revision", "2027-01-13T23:59:59Z")
+          ]
+          old = {x["title"]:x["number"] for x in req("GET","milestones?state=all&per_page=100")}
+          ms = []
+          for title, description, due_on in milestones:
+              number = old.get(title)
+              if number is None:
+                  number = req("POST","milestones",{"title":title,"description":description,"due_on":due_on})["number"]
+              ms.append(number)
+              print("Hito:",number,title)
+
+          tasks = {
+              1:("planificacion",0),
+              2:("requisitos",0),
+              3:("cobertura",0),
+              4:("presupuesto",0),
+              5:("diseno",1),
+              9:("seguridad",1),
+              10:("configuracion",1),
+              11:("pruebas",2),
+              12:("documentacion",2),
+              13:("entrega",2)
+          }
+          for num,(name,phase) in tasks.items():
+              issue = req("GET","issues/"+str(num))
+              if name not in {x["name"] for x in issue["labels"]}:
+                  req("POST","issues/"+str(num)+"/labels",{"labels":[name]})
+              current = issue.get("milestone")
+              if current is None or current["number"] != ms[phase]:
+                  req("PATCH","issues/"+str(num),{"milestone":ms[phase]})
+              print("Issue",num,"etiqueta",name,"hito",ms[phase])
+          print("OK: 10 etiquetas y 3 hitos, asociados a 10 incidencias")
+          PY
