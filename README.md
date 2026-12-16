@@ -60,6 +60,38 @@ Luís tiene reservadas las incidencias #2, #3, #5, #11 y #12. Cuando tenga acces
 
 Ya existe un Project del grupo. Para completar los campos con GitHub CLI se ha preparado [configurar_project.py](configurar_project.py), que utiliza la sesión autorizada de Carlos, no crea otro Project y no guarda credenciales. Hay que ejecutarlo con el número del Project existente y comprobar el resultado. Los campos y la asociación al repositorio aún están pendientes de verificación.
 
+## Comprobación de la Tasca 7
+
+| Requisito | Estado |
+| --- | --- |
+| Repositorio grupal | Hecho |
+| 10 incidencias activas | Hecho |
+| 10 etiquetas distintas utilizadas | Hecho: 10 específicas del proyecto |
+| 3 fites vinculadas a las incidencias | Hecho |
+| Cinco incidencias asignadas a Carlos | Hecho |
+| Project creado | Según confirmación de Carlos; pendiente de verificar |
+| Project asociado al repositorio y 10 incidencias añadidas | Pendiente de verificar |
+| Sprint (Iteration), Data inici (Date) y Data fi (Date) con valores | Pendiente de configurar/verificar |
+| Luís y profesor añadidos al repositorio | Pendiente de verificar |
+| Cinco incidencias asignadas a la cuenta de Luís | Pendiente de conocer su usuario |
+
+### Etiquetas del grupo
+
+| Etiqueta | Incidencia | Fita |
+| --- | --- | --- |
+| planificacion | #1 | 1 |
+| requisitos | #2 | 1 |
+| cobertura | #3 | 1 |
+| presupuesto | #4 | 1 |
+| diseno | #5 | 2 |
+| seguridad | #9 | 2 |
+| configuracion | #10 | 2 |
+| pruebas | #11 | 3 |
+| documentacion | #12 | 3 |
+| entrega | #13 | 3 |
+
+Para la revisión final, consultar [incidencias](https://github.com/carlossanz-code/Gestion-del-projecto-WIFI-Salud/issues), [etiquetas](https://github.com/carlossanz-code/Gestion-del-projecto-WIFI-Salud/labels), [fites](https://github.com/carlossanz-code/Gestion-del-projecto-WIFI-Salud/milestones) y [proyectos](https://github.com/carlossanz-code/Gestion-del-projecto-WIFI-Salud/projects). En #13 está la lista de comprobación para la entrega. No se cierran las tareas hasta comprobar el trabajo.
+
 ## Entrega
 
 Según el enunciado, solo tenemos que entregar la dirección del repositorio:
