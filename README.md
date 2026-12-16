@@ -47,6 +47,19 @@ Las fechas son de ejemplo para practicar la planificación con el campo **Iterat
 
 Las incidencias de prueba que estaban repetidas se han cerrado como duplicadas, para que no se mezclen con las 10 tareas reales.
 
+## Parte de Luís (pendiente de confirmar su cuenta)
+
+Luís tiene reservadas las incidencias #2, #3, #5, #11 y #12. Cuando tenga acceso al repositorio, podrá asignárselas, añadir sus avances y revisar el tablero con Carlos.
+
+- [ ] Invitar a Luís y comprobar que ha aceptado.
+- [ ] Asignar las cinco incidencias a su usuario de GitHub.
+- [ ] Revisar juntos los sprints y las fechas.
+- [ ] Confirmar que el profesor tiene acceso al repositorio.
+
+## Configuración del tablero
+
+Ya existe un Project del grupo. Para completar los campos con GitHub CLI se ha preparado [configurar_project.py](configurar_project.py), que utiliza la sesión autorizada de Carlos, no crea otro Project y no guarda credenciales. Hay que ejecutarlo con el número del Project existente y comprobar el resultado. Los campos y la asociación al repositorio aún están pendientes de verificación.
+
 ## Entrega
 
 Según el enunciado, solo tenemos que entregar la dirección del repositorio:
